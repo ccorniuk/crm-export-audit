@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crm-export-audit"
+version = "0.1.0"
+description = "100% local, read-only CRM hygiene and schema-drift auditor for HubSpot and Salesforce CSV/JSON exports."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cameron Corniuk" }]
+requires-python = ">=3.10"
+keywords = [
+  "revops",
+  "marketing-ops",
+  "crm",
+  "hubspot",
+  "salesforce",
+  "data-hygiene",
+  "schema-drift",
+  "deduplication",
+  "audit",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ccorniuk/crm-export-audit"
+Repository = "https://github.com/ccorniuk/crm-export-audit"
+Issues = "https://github.com/ccorniuk/crm-export-audit/issues"
+
+[project.scripts]
+crm-export-audit = "crm_export_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

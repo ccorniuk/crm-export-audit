@@ -1,0 +1,36 @@
+{
+  "crm": "auto",
+  "zombie_threshold": 0.05,
+  "fuzzy_threshold": 0.88,
+  "required_fill_threshold": 0.90,
+  "fill_drop_threshold": 0.20,
+  "stale_open_days": 30,
+  "flag_freemail": true,
+  "flag_role_emails": true,
+  "max_examples": 5,
+  "required_fields": [
+    "Email",
+    "Lifecycle Stage",
+    "Contact Owner",
+    "Company"
+  ],
+  "custom_fields": [],
+  "allowed_lifecycle_stages": [
+    "Subscriber",
+    "Lead",
+    "Marketing Qualified Lead",
+    "Sales Qualified Lead",
+    "Opportunity",
+    "Customer"
+  ],
+  "allowed_deal_stages": [
+    "Qualification",
+    "Discovery",
+    "Proposal",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ],
+  "picklist_columns": [],
+  "ignore_rules": []
+}

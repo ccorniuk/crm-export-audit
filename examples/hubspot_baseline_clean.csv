@@ -1,0 +1,5 @@
+Record ID,First Name,Last Name,Email,Company,Company Domain Name,Lifecycle Stage,Lead Status,Lead Source,Contact Owner,Country,Create Date
+1001,Elena,Vance,elena.vance@acme.io,Acme Corp,acme.io,Customer,Connected,Paid Search,Alex Rivera,US,2026-01-10
+1002,Marcus,Chen,mchen@northstar.co,Northstar Labs,northstar.co,Marketing Qualified Lead,In Progress,Paid Search,Jordan Lee,US,2026-01-15
+1003,Priya,Patel,priya.patel@brightpath.com,BrightPath,brightpath.com,Sales Qualified Lead,In Progress,Webinar,Alex Rivera,US,2026-01-20
+1004,Sam,Taylor,sam.taylor@delta.io,Delta Systems,delta.io,Opportunity,In Progress,Referral,Jordan Lee,US,2026-01-25

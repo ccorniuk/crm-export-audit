@@ -1,0 +1,9 @@
+Record ID,First Name,Last Name,Email,Company,Company Domain Name,Lifecycle Stage,Lead Status,Lead Source,Contact Owner,Country,Create Date,Close Date,Last Activity Date,Next Step,Deal Stage,Amount,Legacy_Score__c,Unused_Webinar_Tag__c
+1001,Elena,Vance,elena.vance@acme.io,Acme Corp,acme.io,Customer,Open,Paid Search,Alex Rivera,US,2026-01-10,2026-02-15,2026-02-15,Onboarding kickoff,Closed Won,24000,,
+1002,Elena,Vance,elena.vance@acme.io,"ACME CORP, INC.",https://www.acme.io,Customer,Connected,paid search,Alex Rivera,USA,2026-01-11,2026-02-15,2026-02-14,Renewal prep,Closed Won,0,,
+1003,Marcus,Chen,mchen@northstar.co,Northstar Labs,northstar.co,Marketing Qualified Lead,In Progress,Paid Search,Jordan Lee,United States,01/15/2026,2026-01-01,2025-11-20,,Discovery,15000,,
+1004,Mark,Chen,mark.chen@northstar.co,Northstar Inc,northstar.co,Lead,New,Organic Search,,US,2026-02-01,2026-03-01,2026-02-05,Send technical deck,Qualification,"$18,500",,
+1005,Priya,Patel,info@brightpath.com,BrightPath,brightpath.com,VIP Prospect,New,Webinar,Alex Rivera,US,2026-02-10,,,,, ,42,
+1006,Sam,Taylor,bad-email-format,Delta Systems,delta.io,Customer,Connected,Referral,Jordan Lee,US,2026-02-12,2026-02-20,2026-02-19,Signed MSA,Closed Won,12000,,
+1007,Jordan,Blake,j.blake+promo@gmail.com,,gmail.com,Customer,New,Paid Search,Alex Rivera,US,2026-02-14,2026-03-05,2026-03-04,Account setup,Closed Won,9500,,
+1008,Jordan,Blake,jblake@gmail.com,Freelance,gmail.com,Lead,New,Paid Search,Alex Rivera,US,2026-02-18,,,,, , ,
