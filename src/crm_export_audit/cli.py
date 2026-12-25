@@ -135,6 +135,7 @@ def _cmd_init(args: argparse.Namespace) -> int:
             "Closed Lost",
         ],
     )
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(sample.to_dict(), indent=2) + "\n", encoding="utf-8")
     print(f"Wrote sample config to {target}")
     return 0

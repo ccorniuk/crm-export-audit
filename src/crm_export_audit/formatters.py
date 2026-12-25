@@ -11,6 +11,11 @@ def _fmt_money(value: float) -> str:
     return f"${value:,.0f}"
 
 
+def _md_cell(value: str) -> str:
+    """Escape pipes and newlines for safe Markdown table cells."""
+    return str(value).replace("\r\n", " ").replace("\n", " ").replace("\r", " ").replace("|", "\\|")
+
+
 def format_text(report: AuditReport) -> str:
     """Render a clean ASCII-safe terminal report."""
     lines: list[str] = []
@@ -81,7 +86,7 @@ def format_markdown(report: AuditReport) -> str:
         status = "Healthy" if score >= 90 else ("Needs Attention" if score >= 70 else "At Risk")
         rec = report.score_recovery.get(dim, 0)
         rec_label = f"+{rec} pts" if rec > 0 else "—"
-        lines.append(f"| {dim} | {score}/100 | {rec_label} | {status} |")
+        lines.append(f"| {_md_cell(dim)} | {score}/100 | {rec_label} | {_md_cell(status)} |")
     lines.append("")
 
     if report.pipeline_summary is not None:
@@ -99,7 +104,7 @@ def format_markdown(report: AuditReport) -> str:
         lines.append("| Stage | Open Deals | Pipeline Value |")
         lines.append("| :--- | :---: | :---: |")
         for row in ps.by_stage:
-            lines.append(f"| {row['stage']} | {row['deals']} | {_fmt_money(row['value'])} |")
+            lines.append(f"| {_md_cell(row['stage'])} | {row['deals']} | {_fmt_money(row['value'])} |")
         lines.append("")
 
     lines.append("## Prioritized Findings")
@@ -110,11 +115,11 @@ def format_markdown(report: AuditReport) -> str:
         lines.append("| Severity | Rule | Column | Finding | Recommendation |")
         lines.append("| :--- | :--- | :--- | :--- | :--- |")
         for f in report.findings:
-            col = f"`{f.column}`" if f.column else "—"
-            ex = f" *(e.g. {', '.join(f.examples[:3])})*" if f.examples else ""
-            msg = f.message.replace("|", "\\|")
-            rec = f.recommendation.replace("|", "\\|")
-            lines.append(f"| **{f.severity}** | `{f.rule_id}` | {col} | {msg}{ex} | {rec} |")
+            col = f"`{_md_cell(f.column)}`" if f.column else "—"
+            ex = f" *(e.g. {_md_cell(', '.join(f.examples[:3]))})*" if f.examples else ""
+            msg = _md_cell(f.message)
+            rec = _md_cell(f.recommendation)
+            lines.append(f"| **{_md_cell(f.severity)}** | `{_md_cell(f.rule_id)}` | {col} | {msg}{ex} | {rec} |")
     lines.append("")
 
     if report.schema_diff is not None:
@@ -143,7 +148,7 @@ def format_markdown(report: AuditReport) -> str:
     for p in sorted(report.column_profiles, key=lambda c: c.fill_rate):
         custom_flag = "Yes" if p.is_custom else "No"
         lines.append(
-            f"| `{p.name}` | `{p.inferred_type}` | {custom_flag} | {p.fill_rate * 100:.1f}% | "
+            f"| `{_md_cell(p.name)}` | `{_md_cell(p.inferred_type)}` | {custom_flag} | {p.fill_rate * 100:.1f}% | "
             f"{p.non_empty}/{p.total_rows} | {p.distinct_count} |"
         )
     lines.append("")
@@ -197,7 +202,10 @@ def format_diff_markdown(diff: SchemaDiffResult, findings: list) -> str:
         lines.append("| Severity | Rule | Finding | Recommendation |")
         lines.append("| :--- | :--- | :--- | :--- |")
         for f in findings:
-            ex = f" *(e.g. {', '.join(f.examples[:3])})*" if f.examples else ""
-            lines.append(f"| **{f.severity}** | `{f.rule_id}` | {f.message}{ex} | {f.recommendation} |")
+            ex = f" *(e.g. {_md_cell(', '.join(f.examples[:3]))})*" if f.examples else ""
+            lines.append(
+                f"| **{_md_cell(f.severity)}** | `{_md_cell(f.rule_id)}` | "
+                f"{_md_cell(f.message)}{ex} | {_md_cell(f.recommendation)} |"
+            )
     lines.append("")
     return "\n".join(lines)

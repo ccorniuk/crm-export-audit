@@ -2,7 +2,7 @@
 
 **A 100% local, read-only CRM hygiene and schema-drift auditor for standard HubSpot and Salesforce CSV and JSON exports.**
 
-Zero live CRM API keys. Zero external Python packages. Runs offline in milliseconds and turns raw exports into an executive health scorecard, open pipeline-at-risk summary, and prioritized fix list for Marketing Ops and RevOps teams.
+Zero live CRM API keys. Zero external Python packages. Runs offline in milliseconds on typical exports (seconds on 50,000+ rows) and turns raw exports into an executive health scorecard, open pipeline-at-risk summary, and prioritized fix list for Marketing Ops and RevOps teams.
 
 ---
 

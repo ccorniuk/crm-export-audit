@@ -74,7 +74,7 @@ class AuditConfig:
 
     @classmethod
     def from_file(cls, path: Path) -> "AuditConfig":
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = json.loads(path.read_text(encoding="utf-8-sig"))
         if not isinstance(raw, dict):
             raise ValueError(f"Config file must contain a JSON object: {path}")
         valid_fields = set(cls.__dataclass_fields__.keys())
@@ -82,7 +82,54 @@ class AuditConfig:
         for key, value in raw.items():
             if key in valid_fields:
                 kwargs[key] = value
+        cls._validate_fields(kwargs, path)
         return cls(**kwargs)
+
+    @staticmethod
+    def _validate_fields(kwargs: dict[str, Any], path: Path) -> None:
+        if "crm" in kwargs:
+            if not isinstance(kwargs["crm"], str) or kwargs["crm"] not in {
+                "auto",
+                "hubspot",
+                "salesforce",
+                "generic",
+            }:
+                raise ValueError(
+                    f"Invalid 'crm' in {path}: expected one of auto, hubspot, salesforce, generic"
+                )
+        for pct_field in (
+            "zombie_threshold",
+            "fuzzy_threshold",
+            "required_fill_threshold",
+            "fill_drop_threshold",
+        ):
+            if pct_field in kwargs:
+                val = kwargs[pct_field]
+                if isinstance(val, bool) or not isinstance(val, (int, float)):
+                    raise ValueError(f"Invalid '{pct_field}' in {path}: expected a number between 0.0 and 1.0")
+                if not (0.0 <= float(val) <= 1.0):
+                    raise ValueError(f"Invalid '{pct_field}' in {path}: must be between 0.0 and 1.0")
+                kwargs[pct_field] = float(val)
+        for int_field, minimum in (("stale_open_days", 0), ("max_examples", 1)):
+            if int_field in kwargs:
+                val = kwargs[int_field]
+                if isinstance(val, bool) or not isinstance(val, int) or val < minimum:
+                    raise ValueError(f"Invalid '{int_field}' in {path}: expected an integer >= {minimum}")
+        for bool_field in ("flag_freemail", "flag_role_emails"):
+            if bool_field in kwargs and not isinstance(kwargs[bool_field], bool):
+                raise ValueError(f"Invalid '{bool_field}' in {path}: expected a boolean")
+        for list_field in (
+            "required_fields",
+            "custom_fields",
+            "allowed_lifecycle_stages",
+            "allowed_deal_stages",
+            "picklist_columns",
+            "ignore_rules",
+        ):
+            if list_field in kwargs:
+                val = kwargs[list_field]
+                if not isinstance(val, list) or not all(isinstance(item, str) for item in val):
+                    raise ValueError(f"Invalid '{list_field}' in {path}: expected a list of strings")
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -234,6 +281,10 @@ class ExportDataset:
     crm_dialect: str  # hubspot | salesforce | generic
     headers: list[str]
     rows: list[dict[str, str]]
+    delimiter: str | None = None
+    duplicate_headers: list[str] = field(default_factory=list)
+    empty_header_count: int = 0
+    raw_header_warning: str | None = None
 
 
 @dataclass
